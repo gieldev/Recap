@@ -20,11 +20,16 @@ function PageContainer() {
     <>
       <div className="min-h-screen flex">
         {isAppRoute && (
-          <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} active={active} setActive={setActive} />
+          <Sidebar
+            sidebarOpen={sidebarOpen}
+            setSidebarOpen={setSidebarOpen}
+            active={active}
+            setActive={setActive}
+          />
         )}
-        
+
         <main
-          className={`min-h-screen h-full flex-1 flex flex-col px-16 py-16 gap-8 bg-contrast-bg transition-all duration-300 ${sidebarOpen ? "ml-0" : "lg:ml-72"}`}
+          className={`min-h-screen h-full flex-1 flex flex-col px-16 py-16 gap-8 bg-contrast-bg transition-all duration-300 ${sidebarOpen ? "ml-0 lg:ml-0" : "ml-0 lg:ml-72"}`}
         >
           <Outlet />
         </main>

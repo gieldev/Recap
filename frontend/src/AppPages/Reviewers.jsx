@@ -135,9 +135,35 @@ function Reviewers() {
 
   return (
     <>
-      <header>
+      <header className="flex flex-col justify-center gap-1">
         <h1 className="text-2xl font-bold">Reviewers</h1>
+        <p className="text-text-secondary text-md">
+          Manage and revisit your generated study materials.
+        </p>
       </header>
+
+      <div className="with-focus w-[50%] flex bg-neutral-bg border border-border rounded-md">
+        <svg
+          className="m-2 cursor-pointer lucide lucide-search preview-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="m21 21-4.34-4.34" />
+          <circle cx="11" cy="11" r="8" />
+        </svg>
+        <input
+          className="w-full outline-none!"
+          type="search"
+          placeholder="Search..."
+        />
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4" ref={popupRef}>
         {/* Render reviewers */}
@@ -149,7 +175,9 @@ function Reviewers() {
           >
             {/* Top */}
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium">{reviewer.quizType.toUpperCase().replace("-", " ")}</span>
+              <span className="text-xs font-medium">
+                {reviewer.quizType.toUpperCase().replace("-", " ")}
+              </span>
               <div className="relative">
                 {/* Popup button */}
                 <svg

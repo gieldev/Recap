@@ -41,3 +41,12 @@ select:focus,
 textarea:focus {
   outline-color: rgba(99, 101, 241, 0.301);
 }
+
+.with-focus {
+  outline: 3px solid transparent;
+  transition: outline-color 300ms ease, border-color 300ms ease;
+}
+
+.with-focus:focus-within {
+  outline-color: rgba(99, 101, 241, 0.301);
+}

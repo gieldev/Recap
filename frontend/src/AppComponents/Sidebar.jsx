@@ -33,8 +33,8 @@ function Sidebar({ sidebarOpen, setSidebarOpen, active, setActive }) {
 
   return (
     <aside
-      className={`top-0 left-0 h-screen w-72 flex flex-col px-4 py-4 gap-4 bg-neutral-bg transition-all duration-300 z-2
-    ${sidebarOpen ? "fixed -translate-x-full" : "fixed lg:fixed translate-x-0"}`}
+      className={`top-0 left-0 h-screen w-72 flex flex-col px-4 py-4 gap-4 bg-neutral-bg border-r border-border transition-all duration-300 z-2
+    ${sidebarOpen ? "fixed translate-x-0 lg:-translate-x-full" : "fixed -translate-x-full lg:translate-x-0"}`}
     >
       <header className="h-8 flex items-center justify-between">
         <div className="relative h-8 flex cursor-pointer ">
@@ -81,7 +81,7 @@ function Sidebar({ sidebarOpen, setSidebarOpen, active, setActive }) {
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
           className={`absolute w-8 h-8 flex items-center justify-center rounded-md cursor-pointer transition-all duration-300 hover:bg-highlight
-      ${sidebarOpen ? "-right-12" : "right-4"}`}
+      ${sidebarOpen ? "right-4 lg:-right-12" : "-right-12 lg:right-4"}`}
         >
           <svg
             className="lucide lucide-panel-left preview-icon"
