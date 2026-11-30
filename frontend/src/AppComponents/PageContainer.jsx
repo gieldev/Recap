@@ -29,7 +29,7 @@ function PageContainer() {
         )}
 
         <main
-          className={`min-h-screen h-full flex-1 flex flex-col px-16 py-16 gap-8 bg-contrast-bg transition-all duration-300 ${sidebarOpen ? "ml-0 lg:ml-0" : "ml-0 lg:ml-72"}`}
+          className={`min-h-screen h-full flex-1 flex flex-col px-6 py-16 gap-8 bg-contrast-bg transition-all duration-300 lg:px-16 ${sidebarOpen ? "ml-0 lg:ml-0" : "ml-0 lg:ml-72"}`}
         >
           <Outlet />
         </main>

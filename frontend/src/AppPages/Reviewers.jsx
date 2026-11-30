@@ -142,7 +142,7 @@ function Reviewers() {
         </p>
       </header>
 
-      <div className="with-focus w-[50%] flex bg-neutral-bg border border-border rounded-md">
+      <div className="with-focus w-full flex bg-neutral-bg border border-border rounded-md lg:w-[50%]">
         <svg
           className="m-2 cursor-pointer lucide lucide-search preview-icon"
           xmlns="http://www.w3.org/2000/svg"
