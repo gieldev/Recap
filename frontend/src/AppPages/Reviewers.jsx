@@ -6,6 +6,7 @@ function Reviewers() {
   const [visible, setVisible] = useState(null);
   const popupRef = useRef(null);
 
+  // Handle popup events when clicking outside
   useEffect(() => {
     function handleClickOutside(event) {
       if (popupRef.current && !popupRef.current.contains(event.target)) {
@@ -20,6 +21,7 @@ function Reviewers() {
     };
   }, []);
 
+  // Fetch reviewers
   const fetchUserData = async () => {
     try {
       const token = localStorage.getItem("token");
@@ -35,7 +37,7 @@ function Reviewers() {
       );
 
       if (!response) {
-        console.log("No find mannn");
+        console.log("Failed to find reviewers");
       }
 
       const reviewers = await response.json();
@@ -53,6 +55,7 @@ function Reviewers() {
     try {
       const token = localStorage.getItem("token");
 
+      // Delete
       const update = await fetch(
         `${import.meta.env.VITE_API_URL}data/user/reviewers/delete`,
         {
@@ -71,6 +74,7 @@ function Reviewers() {
 
       console.log(upd);
 
+      // Refetch after deleting
       const response = await fetch(
         `${import.meta.env.VITE_API_URL}data/user/reviewers`,
         {
@@ -136,15 +140,18 @@ function Reviewers() {
       </header>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4" ref={popupRef}>
+        {/* Render reviewers */}
         {reviewers.map((reviewer, index) => (
           <Link
             className="group h-48 flex flex-col justify-between px-4 py-4 gap-4 bg-neutral-bg border border-border rounded-md shadow cursor-pointer transition-transform duration-300 hover:scale-101"
             key={index}
             to={`/app/reviewer/${reviewer.quizType}/${reviewer._id}`}
           >
+            {/* Top */}
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium">{reviewer.quizType.toUpperCase().replace("-", " ")}</span>
               <div className="relative">
+                {/* Popup button */}
                 <svg
                   className="w-5 h-5 text-text-secondary transition-colors duration-300 group-hover:text-text-secondary"
                   onClick={(event) => {
@@ -169,6 +176,7 @@ function Reviewers() {
                   <circle cx="5" cy="12" r="1" />
                 </svg>
 
+                {/* Popup */}
                 <div
                   className={`absolute top-full right-0 flex flex-col p-2 gap-1 bg-neutral-white border border-border rounded-md shadow z-1 ${visible === index ? "block" : "hidden"}`}
                 >
@@ -196,6 +204,7 @@ function Reviewers() {
               </div>
             </div>
 
+            {/* Main content */}
             <div className="flex flex-col gap-1">
               <h2 className="text-lg font-semibold">{reviewer.topic}</h2>
               <p
@@ -210,6 +219,7 @@ function Reviewers() {
               </p>
             </div>
 
+            {/* Others */}
             <div className="flex items-center justify-between">
               <span className="text-sm font-medium text-text-secondary">
                 {reviewer.questions.length} items

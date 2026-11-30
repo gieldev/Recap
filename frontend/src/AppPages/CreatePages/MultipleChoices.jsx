@@ -22,13 +22,16 @@ function MultipleChoices() {
 
   const navigation = useNavigate();
 
+  // File processing
   const handleFile = async (e) => {
     const cap = 4;
 
+    // Enforce file max capacity
     if (e.target.files.length > cap - selectedFile.length) {
-      return alert("limit");
+      return alert("You have reached the maximum limit of file uploads.");
     }
 
+    // Process each file
     for (let i = 0; i < e.target.files.length; i++) {
       const file = e.target.files[i];
       const buffer = await file.arrayBuffer();
@@ -45,12 +48,12 @@ function MultipleChoices() {
           text += pageText + "\n";
         }
       } catch (error) {
-        return alert("corrupted file detected");
+        return alert("Failed, a corrupted file has been found.");
       }
 
       setLearningMaterials((prev) => {
         if (prev.includes(text)) {
-          console.log("dup found");
+          console.log("Found a duplicate file.");
           return prev;
         } else {
           setSelectedFile((prev) => [...prev, file]);
@@ -60,13 +63,16 @@ function MultipleChoices() {
     }
   };
 
+  // Log learning materials
   useEffect(() => {
     console.log(learningMaterials);
   }, [learningMaterials]);
 
+  // Generate reviewer
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Validate if a data is missing
     if (!topic) {
       return alert("Please enter a topic.");
     }

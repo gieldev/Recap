@@ -33,11 +33,13 @@ const quizMultipleChoice = {
   },
 };
 
+// Create quiz
 router.post("/create/quiz/multiple-choices", async (req, res) => {
   try {
     const { topic, description, numItems, quizType, learningMaterials } =
       req.body;
 
+    // Validate learningMaterials
     if (!Array.isArray(learningMaterials)) {
       return res.status(400).json({
         message: "Not an array",
@@ -56,6 +58,7 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
       });
     }
 
+    // Division of number of items
     const numItemsPerMaterial = numItems / learningMaterials.length;
     const missingItems = numItems % learningMaterials.length;
 
@@ -64,6 +67,7 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
 
     const finalReviewer = [];
 
+    // Generate reviewers
     for (let i = 0; i < learningMaterials.length; i++) {
       wholeResponse = await ai.models.generateContent({
         model: "gemini-3.5-flash-lite",
@@ -103,6 +107,7 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
       finalReviewer.push(...wholeReviewer);
     }
 
+    // If there are number of items are missing, generate
     if (missingItems > 0) {
       remainderResponse = await ai.models.generateContent({
         model: "gemini-3.5-flash-lite",
@@ -144,6 +149,7 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
 
     const requestedItems = Number(numItems);
 
+    // Validate if number of items matchh requested number of items
     if (finalReviewer.length !== requestedItems) {
       console.log("Requested:", requestedItems);
       console.log("Generated:", finalReviewer.length);
@@ -155,6 +161,7 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
       });
     }
 
+    // Save generated quiz in MongoDB using create method
     const newQuiz = await QuizMultipleChoice.create({
       user: req.user.id,
       topic: topic,
