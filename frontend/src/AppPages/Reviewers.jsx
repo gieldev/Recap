@@ -6,6 +6,10 @@ function Reviewers() {
   const [visible, setVisible] = useState(null);
   const popupRef = useRef(null);
   const [display, setDisplay] = useState("list");
+  const [search, setSearch] = useState("");
+  const filteredReviewers = reviewers.filter((reviewer) =>
+    reviewer.topic.toLowerCase().includes(search.toLowerCase()),
+  );
 
   const screenWidth = window.innerWidth;
 
@@ -144,10 +148,11 @@ function Reviewers() {
         </p>
       </header>
 
+      {/* Search and display options */}
       <div className="flex items-center gap-4">
         <div className="with-focus w-full h-10 flex bg-neutral-bg border border-border rounded-md lg:w-[50%]">
           <svg
-            className="m-2 text-text-secondary cursor-pointer lucide lucide-search preview-icon"
+            className="m-2 text-text-secondary lucide lucide-search preview-icon"
             xmlns="http://www.w3.org/2000/svg"
             width="22"
             height="22"
@@ -165,6 +170,8 @@ function Reviewers() {
             className="w-full outline-none!"
             type="search"
             placeholder="Search..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
           />
         </div>
 
@@ -219,12 +226,13 @@ function Reviewers() {
         </div>
       </div>
 
+      {/* Reviewers */}
       <div
         className={`grid grid-cols-1 gap-4 ${display === "grid" ? "lg:grid-cols-3" : "lg:grid-cols-1"}`}
         ref={popupRef}
       >
         {/* Render reviewers */}
-        {reviewers.map((reviewer, index) => (
+        {filteredReviewers.map((reviewer, index) => (
           <Link
             className="group h-48 flex flex-col justify-between px-4 py-4 gap-4 bg-neutral-bg border border-border rounded-md shadow cursor-pointer transition-transform duration-300 hover:scale-101"
             key={index}
