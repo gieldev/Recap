@@ -5,6 +5,9 @@ function Reviewers() {
   const [reviewers, setReviewers] = useState([]);
   const [visible, setVisible] = useState(null);
   const popupRef = useRef(null);
+  const [display, setDisplay] = useState("list");
+
+  const screenWidth = window.innerWidth;
 
   // Handle popup events when clicking outside
   useEffect(() => {
@@ -85,10 +88,9 @@ function Reviewers() {
         },
       );
 
-      const res = await response.json()
+      const res = await response.json();
 
       setReviewers(res.reviewers);
-
     } catch (error) {}
   };
 
@@ -142,30 +144,85 @@ function Reviewers() {
         </p>
       </header>
 
-      <div className="with-focus w-full flex bg-neutral-bg border border-border rounded-md lg:w-[50%]">
-        <svg
-          className="m-2 cursor-pointer lucide lucide-search preview-icon"
-          xmlns="http://www.w3.org/2000/svg"
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="m21 21-4.34-4.34" />
-          <circle cx="11" cy="11" r="8" />
-        </svg>
-        <input
-          className="w-full outline-none!"
-          type="search"
-          placeholder="Search..."
-        />
+      <div className="flex items-center gap-4">
+        <div className="with-focus w-full h-10 flex bg-neutral-bg border border-border rounded-md lg:w-[50%]">
+          <svg
+            className="m-2 text-text-secondary cursor-pointer lucide lucide-search preview-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="m21 21-4.34-4.34" />
+            <circle cx="11" cy="11" r="8" />
+          </svg>
+          <input
+            className="w-full outline-none!"
+            type="search"
+            placeholder="Search..."
+          />
+        </div>
+
+        <div className="h-10 hidden p-1 bg-neutral-bg border border-border rounded-md lg:flex">
+          <button
+            className={`flex items-center justify-center rounded-md cursor-pointer ${display === "grid" ? "bg-highlight" : ""}`}
+            onClick={() => setDisplay("grid")}
+          >
+            <svg
+              className="m-2 text-text-secondary lucide lucide-grid-3x3 preview-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <path d="M3 9h18" />
+              <path d="M3 15h18" />
+              <path d="M9 3v18" />
+              <path d="M15 3v18" />
+            </svg>
+          </button>
+          <button
+            className={`flex items-center justify-center rounded-md cursor-pointer ${display === "list" ? "bg-highlight" : ""}`}
+            onClick={() => setDisplay("list")}
+          >
+            <svg
+              className="m-2 text-text-secondary lucide lucide-list preview-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 5h.01" />
+              <path d="M3 12h.01" />
+              <path d="M3 19h.01" />
+              <path d="M8 5h13" />
+              <path d="M8 12h13" />
+              <path d="M8 19h13" />
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4" ref={popupRef}>
+      <div
+        className={`grid grid-cols-1 gap-4 ${display === "grid" ? "lg:grid-cols-3" : "lg:grid-cols-1"}`}
+        ref={popupRef}
+      >
         {/* Render reviewers */}
         {reviewers.map((reviewer, index) => (
           <Link

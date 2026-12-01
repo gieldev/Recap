@@ -1,4 +1,4 @@
-import { Link, replace, useNavigate } from "react-router-dom";
+import { NavLink, replace, useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
 import { useState, useRef, useEffect } from "react";
 
@@ -29,7 +29,7 @@ function Sidebar({ sidebarOpen, setSidebarOpen, active, setActive }) {
     localStorage.removeItem("token");
 
     navigation("/auth/signin", { replace: true });
-  }
+  };
 
   return (
     <aside
@@ -102,7 +102,7 @@ function Sidebar({ sidebarOpen, setSidebarOpen, active, setActive }) {
       </header>
 
       <div className="w-full flex">
-        <Link
+        <NavLink
           className="w-full h-8 flex items-center p-2 gap-2 text-sm font-medium text-contrast-primary bg-primary rounded-md cursor-pointer"
           to={"/app/create"}
         >
@@ -117,14 +117,16 @@ function Sidebar({ sidebarOpen, setSidebarOpen, active, setActive }) {
             <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path>
           </svg>
           Create Reviewer
-        </Link>
+        </NavLink>
       </div>
 
       <div className="w-full flex">
         <ul className="w-full">
           <li className="w-full">
-            <Link
-              className="w-full h-8 flex items-center p-2 gap-2 text-sm font-medium rounded-md hover:bg-highlight"
+            <NavLink
+              className={({ isActive }) =>
+                `w-full h-8 flex items-center p-2 gap-2 text-sm font-medium rounded-md hover:bg-highlight ${isActive ? "text-primary bg-highlight" : "text-text-secondary"}`
+              }
               to={"/app/dashboard"}
             >
               <svg
@@ -145,9 +147,11 @@ function Sidebar({ sidebarOpen, setSidebarOpen, active, setActive }) {
                 <rect width="7" height="5" x="3" y="16" rx="1" />
               </svg>
               Dashboard
-            </Link>
-            <Link
-              className="w-full h-8 flex items-center p-2 gap-2 text-sm font-medium rounded-md hover:bg-highlight"
+            </NavLink>
+            <NavLink
+              className={({ isActive }) =>
+                `w-full h-8 flex items-center p-2 gap-2 text-sm font-medium rounded-md hover:bg-highlight ${isActive ? "text-primary bg-highlight" : "text-text-secondary"}`
+              }
               to={"/app/reviewers"}
             >
               <svg
@@ -167,7 +171,7 @@ function Sidebar({ sidebarOpen, setSidebarOpen, active, setActive }) {
                 <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />
               </svg>
               Reviewers
-            </Link>
+            </NavLink>
           </li>
         </ul>
       </div>
