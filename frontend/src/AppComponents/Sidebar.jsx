@@ -119,8 +119,10 @@ function Sidebar({ sidebarOpen, setSidebarOpen, active, setActive }) {
           Create Reviewer
         </NavLink>
       </div>
-
-      <div className="w-full flex">
+      <div className="w-full flex flex-col gap-2">
+        <span className="text-text-secondary text-[12px] font-semibold">
+          Workplace
+        </span>
         <ul className="w-full">
           <li className="w-full">
             <NavLink
