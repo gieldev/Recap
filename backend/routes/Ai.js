@@ -40,9 +40,9 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
       req.body;
 
     // Validate learningMaterials
-    if (!Array.isArray(learningMaterials)) {
+    if (!Array.isArray(learningMaterials) || learningMaterials.length === 0) {
       return res.status(400).json({
-        message: "Not an array",
+        message: "No learning materials provided.",
       });
     }
 
@@ -176,10 +176,12 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
       quiz: finalReviewer,
     });
   } catch (error) {
-    console.error(error);
-    return res
-      .status(error.status || 500)
-      .json({ error: "Failed to generate quiz." });
+    console.error("Quiz generation error:", error);
+
+    return res.status(error.status || 500).json({
+      error: "Failed to generate quiz.",
+      details: error.message,
+    });
   }
 });
 

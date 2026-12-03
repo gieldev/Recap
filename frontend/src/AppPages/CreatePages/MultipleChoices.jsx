@@ -85,7 +85,7 @@ function MultipleChoices() {
       return alert("Please select a quiz type.");
     }
 
-    if (!learningMaterials) {
+    if (!learningMaterials || learningMaterials.length === 0) {
       return alert("Please upload a PDF file.");
     }
 
@@ -111,7 +111,13 @@ function MultipleChoices() {
       );
 
       if (!response.ok) {
-        throw new Error("Failed to generate quiz.");
+        const errorData = await response.json();
+
+        console.error("Backend error:", errorData);
+
+        throw new Error(
+          errorData.details || errorData.error || errorData.message,
+        );
       }
 
       const quiz = await response.json();
