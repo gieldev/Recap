@@ -42,7 +42,7 @@ function Sidebar({ sidebarOpen, setSidebarOpen, active, setActive }) {
             className=" flex items-center p-2 gap-2 rounded-md transition-colors duration-300 hover:bg-highlight"
             onClick={() => setOpen(!open)}
           >
-            <p className="text-sm font-semibold">{decoded.username}</p>
+            <p className="text-sm font-semibold">{decoded.username.charAt(0).toUpperCase() + decoded.username.slice(1)}</p>
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="12"

@@ -5,7 +5,7 @@ function Reviewers() {
   const [reviewers, setReviewers] = useState([]);
   const [visible, setVisible] = useState(null);
   const popupRef = useRef(null);
-  const [display, setDisplay] = useState("list");
+  const [display, setDisplay] = useState("grid");
   const [search, setSearch] = useState("");
   const filteredReviewers = reviewers.filter((reviewer) =>
     reviewer.topic.toLowerCase().includes(search.toLowerCase()),
