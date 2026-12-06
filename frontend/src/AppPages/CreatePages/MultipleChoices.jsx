@@ -10,7 +10,6 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 function MultipleChoices() {
   // State variables for reviewer data
   const [topic, setTopic] = useState("");
-  const [description, setDescription] = useState("");
   const [numItems, setNumItems] = useState("");
   const [quizType, setQuizType] = useState("");
   const [learningMaterials, setLearningMaterials] = useState([]);
@@ -102,7 +101,6 @@ function MultipleChoices() {
           },
           body: JSON.stringify({
             topic,
-            description,
             numItems,
             quizType,
             learningMaterials: learningMaterials,
@@ -169,16 +167,6 @@ function MultipleChoices() {
               placeholder="Photosynthesis"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-            />
-          </div>
-          {/* Description */}
-          <div className="w-full flex flex-col gap-1">
-            <label className="text-sm font-semibold">Description</label>
-            <textarea
-              className="w-full min-h-16 px-4 py-3 border border-border rounded-md resize-none"
-              placeholder="My reviewer for exam"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
             />
           </div>
 

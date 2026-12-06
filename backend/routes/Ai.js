@@ -36,7 +36,7 @@ const quizMultipleChoice = {
 // Create quiz
 router.post("/create/quiz/multiple-choices", async (req, res) => {
   try {
-    const { topic, description, numItems, quizType, learningMaterials } =
+    const { topic, numItems, quizType, learningMaterials } =
       req.body;
 
     // Validate learningMaterials
@@ -165,7 +165,6 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
     const newQuiz = await QuizMultipleChoice.create({
       user: req.user.id,
       topic: topic,
-      description: description,
       quizType: quizType,
       questions: finalReviewer,
     });
