@@ -29,7 +29,7 @@ const questionSchema = new mongoose.Schema({
   },
 });
 
-const quizMultipleChoiceSchema = new mongoose.Schema({
+const multipleChoiceSchema = new mongoose.Schema({
   user: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
@@ -54,6 +54,6 @@ const quizMultipleChoiceSchema = new mongoose.Schema({
   },
 });
 
-const QuizMultipleChoice = mongoose.model("Quiz", quizMultipleChoiceSchema);
+const MultipleChoice = mongoose.model("Quiz", multipleChoiceSchema);
 
-module.exports = QuizMultipleChoice;
+module.exports = MultipleChoice;

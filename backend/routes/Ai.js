@@ -2,9 +2,9 @@ const router = require("express").Router();
 const { GoogleGenAI } = require("@google/genai");
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-const QuizMultipleChoice = require("../models/QuizMultipleChoice");
+const MultipleChoice = require("../models/MultipleChoice");
 
-const quizMultipleChoice = {
+const multipleChoice = {
   type: "array",
   items: {
     type: "object",
@@ -36,7 +36,7 @@ const quizMultipleChoice = {
 // Create quiz
 router.post("/create/quiz/multiple-choices", async (req, res) => {
   try {
-    const { topic, numItems, quizType, learningMaterials } =
+    const { topic, numItems, quizType, learningMaterials, instructions } =
       req.body;
 
     // Validate learningMaterials
@@ -78,6 +78,8 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
 
         LEARNING MATERIAL: ${learningMaterials[i]}
 
+        ADDITIONAL INSTRUCTIONS: ${instructions}
+
         REMINDER: Use ONLY the learning material above. Output EXACTLY ${Math.floor(numItemsPerMaterial)} questions. 
         If the material cannot support that many distinct questions, 
         produce as many as it supports rather than inventing content.
@@ -88,6 +90,10 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
             "Use ONLY information stated in the material. Never invent facts or use outside knowledge. " +
             "Every correct answer must be directly supported by the material. " +
             "Distractors must be plausible but clearly incorrect according to the material. " +
+            "Carefully follow the user's additional instructions and give them high priority when generating the quiz. " +
+            "Apply the user's preferences regarding language, difficulty, question style, focus, and formatting whenever possible. " +
+            "If the user requests a specific language, write ALL questions, answer options, and explanations in that language. " +
+            "Do not ignore or overlook any user instruction unless it conflicts with the required quiz structure, source-material restrictions, or factual accuracy. " +
             "Each question must have exactly four options and exactly one correct answer. " +
             "Do not use 'all of the above' or 'none of the above'. " +
             "Spread correct answers across all four positions. " +
@@ -98,7 +104,7 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
             "Return the quiz in the required JSON schema.",
           temperature: 0.2,
           responseMimeType: "application/json",
-          responseSchema: quizMultipleChoice,
+          responseSchema: multipleChoice,
         },
       });
 
@@ -138,7 +144,7 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
             "Return the quiz in the required JSON schema.",
           temperature: 0.2,
           responseMimeType: "application/json",
-          responseSchema: quizMultipleChoice,
+          responseSchema: multipleChoice,
         },
       });
 
@@ -162,7 +168,7 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
     }
 
     // Save generated quiz in MongoDB using create method
-    const newQuiz = await QuizMultipleChoice.create({
+    const newQuiz = await MultipleChoice.create({
       user: req.user.id,
       topic: topic,
       quizType: quizType,

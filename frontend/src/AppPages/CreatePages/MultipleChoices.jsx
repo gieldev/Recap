@@ -104,6 +104,7 @@ function MultipleChoices() {
             numItems,
             quizType,
             learningMaterials: learningMaterials,
+            instructions: instructions,
           }),
         },
       );

@@ -1,6 +1,6 @@
 const router = require("express").Router();
 
-const QuizMultipleChoice = require("../models/QuizMultipleChoice");
+const MultipleChoice = require("../models/MultipleChoice");
 const {
   MultipleChoicesDownloadHTML,
 } = require("../utils/MultipleChoicesDownloadHTML.js");
@@ -9,7 +9,7 @@ const {
 router.get("/reviewers", async (req, res) => {
   try {
     // Get reviewers from MongoDB using find method
-    const reviewers = await QuizMultipleChoice.find({ user: req.user.id });
+    const reviewers = await MultipleChoice.find({ user: req.user.id });
 
     return res.status(200).json({
       message: "Reviewers retrieved successfully.",
@@ -28,7 +28,7 @@ router.get("/find/:id", async (req, res) => {
     const quizId = req.params.id;
 
     // Find reviewer using findById method 
-    const quiz = await QuizMultipleChoice.findById(quizId);
+    const quiz = await MultipleChoice.findById(quizId);
 
     // Validate if quiz isnt found
     if (!quiz) {
@@ -48,7 +48,7 @@ router.delete("/reviewers/delete", async (req, res) => {
     const { id } = req.body;
 
     // Delete reviewer from MongoDB using findByIdAndDelete method
-    const reviewer = await QuizMultipleChoice.findByIdAndDelete(id);
+    const reviewer = await MultipleChoice.findByIdAndDelete(id);
 
     // Validation if reviewer does exist
     if (!reviewer) {
@@ -73,7 +73,7 @@ router.post("/reviewers/download", async (req, res) => {
     const { id } = req.body;
 
     // Find the specific reviewer using findOne method
-    const reviewer = await QuizMultipleChoice.findOne({
+    const reviewer = await MultipleChoice.findOne({
       _id: id,
       user: req.user.id,
     });
