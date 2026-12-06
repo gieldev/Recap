@@ -2,7 +2,7 @@ const router = require("express").Router();
 const { GoogleGenAI } = require("@google/genai");
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-const MultipleChoice = require("../models/MultipleChoice");
+const MultipleChoice = require("../models/MultipleChoices");
 
 const multipleChoice = {
   type: "array",
@@ -36,8 +36,7 @@ const multipleChoice = {
 // Create quiz
 router.post("/create/quiz/multiple-choices", async (req, res) => {
   try {
-    const { topic, numItems, quizType, learningMaterials, instructions } =
-      req.body;
+    const { topic, numItems, learningMaterials, instructions } = req.body;
 
     // Validate learningMaterials
     if (!Array.isArray(learningMaterials) || learningMaterials.length === 0) {
@@ -171,7 +170,7 @@ router.post("/create/quiz/multiple-choices", async (req, res) => {
     const newQuiz = await MultipleChoice.create({
       user: req.user.id,
       topic: topic,
-      quizType: quizType,
+      type: "multiple-choices",
       questions: finalReviewer,
     });
 

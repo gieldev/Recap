@@ -42,7 +42,7 @@ const multipleChoiceSchema = new mongoose.Schema({
     trim: true,
   },
 
-  quizType: {
+  type: {
     type: String,
     required: true,
     trim: true,
@@ -52,8 +52,10 @@ const multipleChoiceSchema = new mongoose.Schema({
     type: [questionSchema],
     required: true,
   },
+}, {
+  timestamps: true,
 });
 
-const MultipleChoice = mongoose.model("Quiz", multipleChoiceSchema);
+const MultipleChoice = mongoose.model("MultipleChoice", multipleChoiceSchema);
 
 module.exports = MultipleChoice;

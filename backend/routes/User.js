@@ -1,6 +1,6 @@
 const router = require("express").Router();
 
-const MultipleChoice = require("../models/MultipleChoice");
+const MultipleChoice = require("../models/MultipleChoices.js");
 const {
   MultipleChoicesDownloadHTML,
 } = require("../utils/MultipleChoicesDownloadHTML.js");
@@ -27,7 +27,7 @@ router.get("/find/:id", async (req, res) => {
   try {
     const quizId = req.params.id;
 
-    // Find reviewer using findById method 
+    // Find reviewer using findById method
     const quiz = await MultipleChoice.findById(quizId);
 
     // Validate if quiz isnt found

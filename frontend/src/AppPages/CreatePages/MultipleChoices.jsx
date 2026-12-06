@@ -11,7 +11,6 @@ function MultipleChoices() {
   // State variables for reviewer data
   const [topic, setTopic] = useState("");
   const [numItems, setNumItems] = useState("");
-  const [quizType, setQuizType] = useState("");
   const [learningMaterials, setLearningMaterials] = useState([]);
   const [instructions, setInstructions] = useState("");
 
@@ -80,10 +79,6 @@ function MultipleChoices() {
       return alert("Please enter the number of items.");
     }
 
-    if (!quizType) {
-      return alert("Please select a quiz type.");
-    }
-
     if (!learningMaterials || learningMaterials.length === 0) {
       return alert("Please upload a PDF file.");
     }
@@ -92,7 +87,7 @@ function MultipleChoices() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}api/ai/create/quiz/${quizType}`,
+        `${import.meta.env.VITE_API_URL}api/ai/create/quiz/multiple-choices`,
         {
           method: "POST",
           headers: {
@@ -102,7 +97,6 @@ function MultipleChoices() {
           body: JSON.stringify({
             topic,
             numItems,
-            quizType,
             learningMaterials: learningMaterials,
             instructions: instructions,
           }),
@@ -181,19 +175,6 @@ function MultipleChoices() {
                 value={numItems}
                 onChange={(e) => setNumItems(e.target.value)}
               />
-            </div>
-            <div className="min-w-0 flex flex-1 flex-col gap-1">
-              <label className="text-sm font-semibold">Quiz Type</label>
-              <select
-                className="min-w-0 px-4 py-3 border border-border rounded-md"
-                value={quizType}
-                onChange={(e) => setQuizType(e.target.value)}
-              >
-                <option value="">Select Quiz Type</option>
-                <option value="multiple-choices">Multiple Choices</option>
-                <option value="true-false">True/False</option>
-                <option value="short-answer">Short Answer</option>
-              </select>
             </div>
           </div>
 

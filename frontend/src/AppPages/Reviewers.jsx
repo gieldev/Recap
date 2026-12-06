@@ -236,13 +236,13 @@ function Reviewers() {
           <Link
             className="group relative h-48 flex flex-col justify-between px-4 pb-4 gap-4 bg-neutral-bg border border-border rounded-md shadow cursor-pointer transition-transform duration-300 hover:scale-101"
             key={index}
-            to={`/app/reviewer/${reviewer.quizType}/${reviewer._id}`}
+            to={`/app/reviewer/${reviewer.type}/${reviewer._id}`}
           >
             <div className="absolute w-20 h-2 bg-blue-500 [clip-path:polygon(0_0,100%_0,95%_100%,100%_100%,5%_100%)]"></div>
             {/* Top */}
             <div className="flex items-center justify-between mt-4">
               <span className="text-xs font-medium">
-                {reviewer.quizType.toUpperCase().replace("-", " ")}
+                {reviewer.type.toUpperCase().replace("-", " ")}
               </span>
               <div className="relative">
                 {/* Popup button */}
