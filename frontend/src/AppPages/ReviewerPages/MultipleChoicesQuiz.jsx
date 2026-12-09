@@ -1,24 +1,36 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
-const LETTERS = ["A", "B", "C", "D", "E", "F"];
+const LETTERS = ["1", "2", "3", "4"];
 
 const btnPrimary =
   "px-5 py-2.5 rounded-xl bg-primary text-neutral-bg font-medium cursor-pointer transition-opacity hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const btnGhost =
   "px-3 py-2 rounded-lg text-sm text-text-secondary cursor-pointer transition-colors hover:bg-neutral-300/30 disabled:invisible focus-visible:outline-2 focus-visible:outline-primary";
 
-// Loader: fetches the quiz, then hands it to the runner
 function MultipleChoicesQuiz() {
   const { id } = useParams();
+
   const [quiz, setQuiz] = useState(null);
   const [error, setError] = useState(null);
-  const [attempt, setAttempt] = useState(0);
+  const [attempt, setAttempt] = useState(0); // bump to retry the fetch
 
+  const [current, setCurrent] = useState(0); // 0-based
+  const [selected, setSelected] = useState(null);
+  const [answers, setAnswers] = useState({}); // index -> { selected, correct, isCorrect }
+  const [finished, setFinished] = useState(false);
+
+  // Fetch quiz data from backend
   useEffect(() => {
     const controller = new AbortController();
+
+    // Reset everything so switching quizzes never shows old state
     setQuiz(null);
     setError(null);
+    setCurrent(0);
+    setSelected(null);
+    setAnswers({});
+    setFinished(false);
 
     (async () => {
       try {
@@ -30,7 +42,9 @@ function MultipleChoicesQuiz() {
             signal: controller.signal,
           },
         );
+
         if (!response.ok) throw new Error("Failed to fetch quiz.");
+
         const data = await response.json();
         setQuiz(data.quiz);
       } catch (err) {
@@ -41,6 +55,69 @@ function MultipleChoicesQuiz() {
     return () => controller.abort();
   }, [id, attempt]);
 
+  // Variables for the quiz
+  const questions = quiz?.questions ?? [];
+  const total = questions.length;
+  const question = questions[current];
+  const result = answers[current];
+  const isAnswered = result != null;
+  const isLast = current === total - 1;
+
+  const answeredCount = Object.keys(answers).length;
+  const score = Object.values(answers).filter((a) => a.isCorrect).length;
+
+  // Actions
+  const goTo = (index) => {
+    setCurrent(index);
+    setSelected(null);
+  };
+
+  const checkAnswer = () => {
+    if (selected === null || isAnswered) return;
+    const correct = Number(question.answer);
+    setAnswers((prev) => ({
+      ...prev,
+      [current]: { selected, correct, isCorrect: selected === correct },
+    }));
+  };
+
+  const goNext = () => {
+    if (isLast) setFinished(true);
+    else goTo(current + 1);
+  };
+
+  const goPrevious = () => {
+    if (current > 0) goTo(current - 1);
+  };
+
+  const restart = () => {
+    setAnswers({});
+    setFinished(false);
+    goTo(0);
+  };
+
+  // Keyboard shortcuts 1-4 to select an answer, Enter to confirm or go next.
+  // Must stay above the early returns below (hooks can't be conditional).
+  useEffect(() => {
+    const onKey = (e) => {
+      if (!question || finished || e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const index = LETTERS.indexOf(e.key);
+
+      if (index !== -1 && index < question.options.length && !isAnswered) {
+        setSelected(index);
+      } else if (e.key === "Enter") {
+        e.preventDefault(); // stops a focused button from also firing its click
+        if (isAnswered) goNext();
+        else checkAnswer();
+      }
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }); // no deps: re-attaches each render so it always sees fresh state
+
+  // Early returns for loading and error states
   if (error) {
     return (
       <div className="w-full max-w-xl mx-auto flex flex-col items-start gap-4 px-6 py-12">
@@ -68,78 +145,13 @@ function MultipleChoicesQuiz() {
     );
   }
 
-  if (!quiz.questions?.length) {
+  if (total === 0) {
     return (
       <p className="px-6 py-12 text-text-secondary">
         This quiz doesn't have any questions yet.
       </p>
     );
   }
-
-  return <QuizRunner key={id} quiz={quiz} />;
-}
-
-// Runner: all quiz state lives here
-function QuizRunner({ quiz }) {
-  const { questions, topic } = quiz;
-  const total = questions.length;
-
-  const [current, setCurrent] = useState(0);
-  const [selected, setSelected] = useState(null);
-  const [answers, setAnswers] = useState({}); // index -> { selected, correct, isCorrect }
-  const [finished, setFinished] = useState(false);
-
-  const question = questions[current];
-  const result = answers[current];
-  const isAnswered = result != null;
-  const isLast = current === total - 1;
-
-  const answeredCount = Object.keys(answers).length;
-  const score = Object.values(answers).filter((a) => a.isCorrect).length;
-
-  const goTo = (index) => {
-    setCurrent(index);
-    setSelected(null);
-  };
-
-  const checkAnswer = () => {
-    if (selected === null || isAnswered) return;
-    const correct = Number(question.answer);
-    setAnswers((prev) => ({
-      ...prev,
-      [current]: { selected, correct, isCorrect: selected === correct },
-    }));
-  };
-
-  const goNext = () => (isLast ? setFinished(true) : goTo(current + 1));
-  const goPrevious = () => current > 0 && goTo(current - 1);
-
-  const restart = () => {
-    setAnswers({});
-    setFinished(false);
-    goTo(0);
-  };
-
-  // Keyboard: A–F picks an option, Enter checks / continues
-  const keyHandler = useRef();
-  keyHandler.current = (e) => {
-    if (finished || e.metaKey || e.ctrlKey || e.altKey) return;
-    const key = e.key.toUpperCase();
-    const index = LETTERS.indexOf(key);
-
-    if (index !== -1 && index < question.options.length && !isAnswered) {
-      setSelected(index);
-    } else if (e.key === "Enter") {
-      e.preventDefault(); // stop a focused button from also firing its click
-      if (isAnswered) goNext();
-      else checkAnswer();
-    }
-  };
-  useEffect(() => {
-    const onKey = (e) => keyHandler.current(e);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   // Results
   if (finished) {
@@ -152,7 +164,7 @@ function QuizRunner({ quiz }) {
     return (
       <div className="w-full max-w-2xl mx-auto flex flex-col gap-8 px-6 py-12 bg-neutral-bg rounded-xl">
         <header className="flex flex-col gap-3">
-          <p className="text-sm text-text-secondary">{topic}</p>
+          <p className="text-sm text-text-secondary">{quiz.topic}</p>
           <h1 className="text-5xl font-bold">
             {score} / {total}
           </h1>
@@ -219,7 +231,7 @@ function QuizRunner({ quiz }) {
     );
   }
 
-  // Question
+  // Questions
   const optionStyle = (index) => {
     const base =
       "w-full flex items-center gap-4 text-left px-4 py-3 rounded-xl border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
@@ -231,6 +243,7 @@ function QuizRunner({ quiz }) {
         return `${base} border-red-600 bg-red-500/10`;
       return `${base} border-transparent opacity-50`;
     }
+
     return selected === index
       ? `${base} border-primary bg-primary/5 cursor-pointer`
       : `${base} border-neutral-300/60 hover:border-primary/50 cursor-pointer`;
@@ -251,9 +264,10 @@ function QuizRunner({ quiz }) {
     <div className="w-full flex flex-col gap-4 lg:flex-row lg:items-start">
       {/* Main card */}
       <div className="w-full flex flex-col gap-8 px-6 py-10 bg-neutral-bg rounded-xl lg:flex-1">
+        {/* Progress */}
         <header className="flex flex-col gap-3">
           <div className="flex justify-between gap-4 text-sm text-text-secondary">
-            <span className="truncate">{topic}</span>
+            <span className="truncate">{quiz.topic}</span>
             <span className="shrink-0">
               Question {current + 1} of {total}
             </span>
@@ -273,6 +287,7 @@ function QuizRunner({ quiz }) {
           </div>
         </header>
 
+        {/* Question + options */}
         <main className="flex flex-col gap-6">
           <h2 className="text-2xl font-semibold leading-snug">
             {question.question}
@@ -314,6 +329,7 @@ function QuizRunner({ quiz }) {
             ))}
           </div>
 
+          {/* Feedback */}
           <p
             aria-live="polite"
             className={`min-h-6 text-sm font-medium ${
@@ -327,10 +343,13 @@ function QuizRunner({ quiz }) {
             {isAnswered &&
               (result.isCorrect
                 ? "Correct"
-                : `Incorrect. The answer is ${question.options[result.correct]}.`)}
+                : `Incorrect. The answer is ${
+                    question.explanation ?? question.options[result.correct]
+                  }`)}
           </p>
         </main>
 
+        {/* Actions */}
         <footer className="flex items-center justify-between">
           <button
             onClick={goPrevious}
@@ -356,8 +375,7 @@ function QuizRunner({ quiz }) {
         </footer>
 
         <p className="hidden lg:block text-xs text-text-secondary">
-          Tip: press A–{LETTERS[question.options.length - 1]} to choose, Enter
-          to continue.
+          Tip: press 1–{question.options.length} to choose, Enter to continue.
         </p>
       </div>
 
