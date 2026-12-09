@@ -154,20 +154,18 @@ function MultipleChoices() {
           lg:px-24 lg:gap-16"
       >
         <form className="w-full flex flex-col gap-4" onSubmit={handleSubmit}>
-          {/* Topic */}
-          <div className="w-full flex flex-col gap-1">
-            <label className="text-sm font-semibold">Topic</label>
-            <input
-              className="px-4 py-3 border border-border rounded-md"
-              placeholder="Photosynthesis"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value)}
-            />
-          </div>
-
           {/* No. of items and Quiz Type */}
           <div className="w-full flex gap-2">
-            <div className="min-w-0 w-24 flex flex-col gap-1">
+            <div className="w-full flex flex-col gap-1">
+              <label className="text-sm font-semibold">Topic</label>
+              <input
+                className="px-4 py-3 border border-border rounded-md"
+                placeholder="Photosynthesis"
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+              />
+            </div>
+            <div className="min-w-0 w-36 flex flex-col gap-1">
               <label className="text-sm font-semibold">No. of items</label>
               <input
                 className="min-w-0 px-4 py-3 border border-border rounded-md"

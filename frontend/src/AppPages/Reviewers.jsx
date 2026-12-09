@@ -302,7 +302,7 @@ function Reviewers() {
             <div className="flex flex-col">
               <h2 className="text-lg font-semibold">{reviewer.topic}</h2>
               <p className="text-xs font-normal text-text-secondary">
-                Date Created
+                {new Date(reviewer.createdAt).toLocaleDateString()}
               </p>
             </div>
 
